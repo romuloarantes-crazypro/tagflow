@@ -13,7 +13,7 @@ echo ""
 if [ ! -d .git ]; then
   echo "  Esta cópia foi instalada por ZIP e não se atualiza sozinha."
   echo "  Baixe o ZIP novo em:"
-  echo "  https://github.com/romuloarantes-crazypro/crazypro-rfa/archive/refs/heads/main.zip"
+  echo "  https://github.com/romuloarantes-crazypro/tagflow/archive/refs/heads/main.zip"
   echo "  e substitua a pasta. Seus modelos salvos não se perdem: ficam fora desta pasta."
   echo ""
   read -p "  Pressione Enter para fechar esta janela..."
