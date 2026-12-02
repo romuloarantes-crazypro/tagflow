@@ -33,10 +33,10 @@ jobs:
         run: python -m pip install -r requirements.txt pyflakes
 
       - name: Lint (pyflakes)
-        run: python -m pyflakes app.py exifboost_launcher.py tests .github
+        run: python -m pyflakes app.py tagflow_launcher.py tests .github
 
       - name: Verificação de compilação (sintaxe de todo o código Python)
-        run: python -m compileall -q app.py exifboost_launcher.py tests .github
+        run: python -m compileall -q app.py tagflow_launcher.py tests .github
 
       - name: Registro de versões (releases.json)
         id: versao
@@ -46,7 +46,7 @@ jobs:
         run: python tests/test_seguranca.py
 
   windows:
-    name: Gerar e testar o ExifBoost-Pro.exe (Windows)
+    name: Gerar e testar o TagFlow.exe (Windows)
     needs: verificar
     runs-on: windows-latest
     steps:
@@ -71,15 +71,15 @@ jobs:
 
       - name: Empacotar
         run: >
-          pyinstaller --noconfirm --onefile --name ExifBoost-Pro --icon icon.ico
+          pyinstaller --noconfirm --onefile --name TagFlow --icon icon.ico
           --add-data "templates;templates" --add-data "static;static" --add-data "releases.json;."
-          exifboost_launcher.py
+          tagflow_launcher.py
 
       - name: Teste de fumaça (abre o .exe, processa uma foto e confere os metadados)
         shell: pwsh
         run: |
-          $env:EXIFBOOST_NO_BROWSER = '1'
-          $app = Start-Process -FilePath 'dist\ExifBoost-Pro.exe' -PassThru -WindowStyle Hidden
+          $env:TAGFLOW_NO_BROWSER = '1'
+          $app = Start-Process -FilePath 'dist\TagFlow.exe' -PassThru -WindowStyle Hidden
           try {
             python .github/smoke_test.py
             if ($LASTEXITCODE -ne 0) { throw 'Teste de fumaça falhou' }
@@ -89,8 +89,8 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ExifBoost-Pro-Windows
-          path: dist/ExifBoost-Pro.exe
+          name: TagFlow-Windows
+          path: dist/TagFlow.exe
 
   publicar:
     name: Publicar a versão (exige aprovação manual)
@@ -109,7 +109,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: ExifBoost-Pro-Windows
+          name: TagFlow-Windows
 
       - name: Criar a tag e o lançamento da versão
         env:
@@ -117,8 +117,8 @@ jobs:
           VERSAO: ${{ needs.verificar.outputs.versao }}
         run: |
           python .github/scripts/release_notes.py > notas.md
-          gh release create "v$VERSAO" ExifBoost-Pro.exe \
-            --title "ExifBoost Pro v$VERSAO" --notes-file notas.md \
+          gh release create "v$VERSAO" TagFlow.exe \
+            --title "TagFlow v$VERSAO" --notes-file notas.md \
             --target "$GITHUB_SHA" --latest
           echo "### v$VERSAO publicada" >> "$GITHUB_STEP_SUMMARY"
           echo "Commit \`${GITHUB_SHA::7}\` · execução \`$GITHUB_RUN_ID\`" >> "$GITHUB_STEP_SUMMARY"

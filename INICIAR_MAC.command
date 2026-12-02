@@ -1,5 +1,5 @@
 #!/bin/bash
-# ExifBoost Pro — Iniciar no Mac
+# TagFlow — Iniciar no Mac
 # Duplo clique para abrir
 
 # Vai para a pasta do script
@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 echo ""
 echo "  ╔══════════════════════════════════════════╗"
-echo "  ║   EXIFBOOST PRO — RFA Marketing Digital ║"
+echo "  ║   TAGFLOW — RFA Marketing Digital        ║"
 echo "  ╚══════════════════════════════════════════╝"
 echo ""
 

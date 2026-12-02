@@ -8,7 +8,7 @@ import json, os, re, subprocess, sys
 SEMVER = re.compile(r'^(\d+)\.(\d+)\.(\d+)$')
 DATA = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 STATUS = {'estavel', 'revertida'}
-ARQUIVOS_DO_APP = ['app.py', 'exifboost_launcher.py', 'requirements.txt', 'templates', 'static']
+ARQUIVOS_DO_APP = ['app.py', 'tagflow_launcher.py', 'requirements.txt', 'templates', 'static']
 
 
 def semver(v):

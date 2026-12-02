@@ -1,11 +1,11 @@
 @echo off
-title ExifBoost Pro — MODO EDICAO
+title TagFlow — MODO EDICAO
 color 0E
 chcp 65001 >nul
 cd /d "%~dp0"
 echo.
 echo  ╔══════════════════════════════════════════════╗
-echo  ║   MODO EDICAO — Auto-reload ativado         ║
+echo  ║   MODO EDICAO — Auto-reload ativado          ║
 echo  ║   Salve qualquer arquivo e o servidor        ║
 echo  ║   reinicia automaticamente.                  ║
 echo  ║                                              ║

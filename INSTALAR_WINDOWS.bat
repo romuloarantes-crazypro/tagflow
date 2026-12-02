@@ -1,12 +1,12 @@
 @echo off
-title ExifBoost Pro — Instalacao Windows
+title TagFlow — Instalacao Windows
 color 0A
 chcp 65001 >nul
 
 echo.
 echo  ╔══════════════════════════════════════════════╗
-echo  ║   EXIFBOOST PRO — Instalacao Windows        ║
-echo  ║   RFA Marketing Digital                     ║
+echo  ║   TAGFLOW — Instalacao Windows               ║
+echo  ║   RFA Marketing Digital                      ║
 echo  ╚══════════════════════════════════════════════╝
 echo.
 
@@ -26,13 +26,13 @@ if errorlevel 1 (
 for /f "tokens=*" %%v in ('python --version 2^>^&1') do set PYVER=%%v
 echo  OK: %PYVER%
 
-set DESTINO=D:\CrazyPro-RFA
+set DESTINO=D:\TagFlow
 echo.
 echo  Pasta de instalacao: %DESTINO%
 
 if not exist "D:\" (
-    echo  [AVISO] Unidade D: nao encontrada. Instalando em C:\CrazyPro-RFA
-    set DESTINO=C:\CrazyPro-RFA
+    echo  [AVISO] Unidade D: nao encontrada. Instalando em C:\TagFlow
+    set DESTINO=C:\TagFlow
 )
 
 if not exist "%DESTINO%" (
@@ -69,10 +69,10 @@ echo.
 echo  Criando atalho na Area de Trabalho...
 powershell -NoProfile -Command ^
   "$ws=New-Object -ComObject WScript.Shell; ^
-   $s=$ws.CreateShortcut([Environment]::GetFolderPath('Desktop')+'\ExifBoost Pro.lnk'); ^
+   $s=$ws.CreateShortcut([Environment]::GetFolderPath('Desktop')+'\TagFlow.lnk'); ^
    $s.TargetPath='%DESTINO%\INICIAR.bat'; ^
    $s.WorkingDirectory='%DESTINO%'; ^
-   $s.Description='ExifBoost Pro - RFA Marketing Digital'; ^
+   $s.Description='TagFlow - RFA Marketing Digital'; ^
    $s.Save()" >nul 2>&1
 echo  OK: atalho criado na Area de Trabalho
 
@@ -82,10 +82,10 @@ explorer "%DESTINO%"
 
 echo.
 echo  ╔══════════════════════════════════════════════╗
-echo  ║   INSTALACAO CONCLUIDA!                     ║
+echo  ║   INSTALACAO CONCLUIDA!                      ║
 echo  ║                                              ║
-echo  ║   Para USAR o app: clique em INICIAR.bat    ║
-echo  ║   Para EDITAR:     clique em DEV_EDITAR.bat ║
+echo  ║   Para USAR o app: clique em INICIAR.bat     ║
+echo  ║   Para EDITAR:     clique em DEV_EDITAR.bat  ║
 echo  ╚══════════════════════════════════════════════╝
 echo.
 set /p INICIAR="Iniciar o app agora? (S/N): "

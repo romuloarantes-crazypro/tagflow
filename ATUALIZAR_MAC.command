@@ -1,12 +1,12 @@
 #!/bin/bash
-# ExifBoost Pro — Atualizar para última versão
+# TagFlow — Atualizar para última versão
 # Duplo clique para atualizar (o app reinicia sozinho)
 
 cd "$(dirname "$0")"
 
 echo ""
 echo "  ╔══════════════════════════════════════════╗"
-echo "  ║   EXIFBOOST PRO — Atualizar             ║"
+echo "  ║   TAGFLOW — Atualizar                    ║"
 echo "  ╚══════════════════════════════════════════╝"
 echo ""
 

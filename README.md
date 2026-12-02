@@ -1,4 +1,4 @@
-# ExifBoost Pro
+# TagFlow
 
 Ferramenta da **RFA Marketing Digital** para gravar metadados (EXIF, IPTC e XMP) em fotos e preparar os arquivos para o Perfil da Empresa no Google (Google Meu Negócio).
 
@@ -23,22 +23,22 @@ Ferramenta da **RFA Marketing Digital** para gravar metadados (EXIF, IPTC e XMP)
 4. Na primeira execução ele prepara um ambiente próprio e instala as dependências (cerca de 1 minuto, precisa de internet). O app abre em `http://127.0.0.1:8080`.
 5. Para atualizar: baixe o ZIP novo e substitua a pasta. Se você instalou com `git clone`, use `ATUALIZAR_MAC.command`. Seus modelos salvos ficam fora da pasta do projeto e não se perdem.
 
-O app abre só no seu computador. Para liberar para outros aparelhos da rede local, defina `EXIFBOOST_HOST=0.0.0.0` antes de iniciar (use apenas em rede de confiança).
+O app abre só no seu computador. Para liberar para outros aparelhos da rede local, defina `TAGFLOW_HOST=0.0.0.0` antes de iniciar (use apenas em rede de confiança).
 
 ## Instalar no Windows
 
 **Opção mais simples (não precisa instalar o Python):**
 
-1. Baixe o `ExifBoost-Pro.exe`: `https://github.com/romuloarantes-crazypro/crazypro-rfa/releases/download/windows-latest/ExifBoost-Pro.exe`
+1. Baixe o `TagFlow.exe`: `https://github.com/romuloarantes-crazypro/crazypro-rfa/releases/latest/download/TagFlow.exe`
 2. Dê duplo clique. O app abre no navegador, em `http://127.0.0.1:8080`. Para encerrar, feche a janela preta.
 3. O arquivo não é assinado digitalmente, então o Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**. O antivírus também pode pedir confirmação.
-4. Para atualizar, baixe o `.exe` de novo: ele é refeito automaticamente a cada mudança no app. Os modelos salvos ficam em `C:\Users\SEU-USUARIO\.exifboost_pro` e não se perdem.
+4. Para atualizar, baixe o `.exe` de novo: cada nova versão aprovada gera um `.exe` novo. Os modelos salvos ficam em `C:\Users\SEU-USUARIO\.tagflow` e não se perdem.
 
 **Opção com Python (instala em uma pasta):**
 
 1. Instale o Python em python.org, marcando **Add Python to PATH**.
 2. Baixe o ZIP do projeto: `https://github.com/romuloarantes-crazypro/crazypro-rfa/archive/refs/heads/main.zip` e extraia.
-3. Dê duplo clique em `INSTALAR_WINDOWS.bat`. Ele instala em `D:\CrazyPro-RFA` (ou `C:\CrazyPro-RFA`, se não houver disco D) e cria o atalho **ExifBoost Pro** na Área de Trabalho.
+3. Dê duplo clique em `INSTALAR_WINDOWS.bat`. Ele instala em `D:\TagFlow` (ou `C:\TagFlow`, se não houver disco D) e cria o atalho **TagFlow** na Área de Trabalho.
 4. Para atualizar, baixe o ZIP de novo e rode o instalador outra vez.
 
 ## Rodar manualmente
@@ -56,20 +56,20 @@ O app pode rodar em um servidor, com acesso por **código de equipe**. Cada cód
 
 | Variável | Para que serve |
 |---|---|
-| `EXIFBOOST_ENV=production` | Ativa o modo online. Exige as duas variáveis abaixo, senão o app não inicia. |
+| `TAGFLOW_ENV=production` | Ativa o modo online. Exige as duas variáveis abaixo, senão o app não inicia. |
 | `SECRET_KEY` | Texto aleatório com pelo menos 16 caracteres. |
-| `EXIFBOOST_ACCESS_CODES` | `equipe=codigo,outra=codigo2` (códigos com pelo menos 8 caracteres). |
-| `EXIFBOOST_DATA_DIR` | Pasta persistente dos modelos (ex.: um volume em `/data`). |
-| `EXIFBOOST_MAX_UPLOAD_MB` | Limite de envio por requisição (padrão 200). |
-| `EXIFBOOST_RETENTION_HOURS` | Horas até apagar fotos temporárias (padrão 24). |
-| `EXIFBOOST_CONTACT` | Contato incluído na identificação enviada ao serviço de endereços (OpenStreetMap). |
+| `TAGFLOW_ACCESS_CODES` | `equipe=codigo,outra=codigo2` (códigos com pelo menos 8 caracteres). |
+| `TAGFLOW_DATA_DIR` | Pasta persistente dos modelos (ex.: um volume em `/data`). |
+| `TAGFLOW_MAX_UPLOAD_MB` | Limite de envio por requisição (padrão 200). |
+| `TAGFLOW_RETENTION_HOURS` | Horas até apagar fotos temporárias (padrão 24). |
+| `TAGFLOW_CONTACT` | Contato incluído na identificação enviada ao serviço de endereços (OpenStreetMap). |
 
 O `Procfile` e o `railway.json` já estão prontos para publicar no Railway (`gunicorn`, um processo com 4 threads, verificação de saúde em `/health`).
 
 ## Privacidade
 
 - As fotos importadas e geradas ficam numa pasta temporária do servidor e são apagadas ao usar "Limpar" ou após 24 horas sem uso.
-- Modelos salvos ficam em arquivo (pasta do usuário no modo local, `EXIFBOOST_DATA_DIR` no modo online).
+- Modelos salvos ficam em arquivo (pasta do usuário no modo local, `TAGFLOW_DATA_DIR` no modo online).
 - Endereços e coordenadas são consultados no OpenStreetMap (Nominatim) e CEPs no ViaCEP, BrasilAPI e OpenCEP.
 
 ## Versões

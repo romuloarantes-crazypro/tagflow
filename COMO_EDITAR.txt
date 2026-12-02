@@ -1,8 +1,8 @@
 ╔══════════════════════════════════════════════════════════════╗
-║        EXIFBOOST PRO — Guia de Edição (Windows)            ║
+║        TAGFLOW — Guia de Edição (Windows)                    ║
 ╚══════════════════════════════════════════════════════════════╝
 
-PASTA DE INSTALAÇÃO: D:\CrazyPro-RFA\
+PASTA DE INSTALAÇÃO: D:\TagFlow\
 
 ══════════════════════════════════════════════════════════════
  PARA USAR O APP (modo normal)
@@ -46,7 +46,7 @@ PASTA DE INSTALAÇÃO: D:\CrazyPro-RFA\
   Download: https://code.visualstudio.com/
 
   Após instalar o VS Code:
-  1. Abra a pasta D:\CrazyPro-RFA no VS Code
+  1. Abra a pasta D:\TagFlow no VS Code
   2. Instale as extensões: Python, Prettier
   3. Edite os arquivos e salve (Ctrl+S)
   4. O servidor atualiza automaticamente (se DEV_EDITAR.bat estiver rodando)

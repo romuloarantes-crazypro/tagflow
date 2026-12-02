@@ -1,11 +1,11 @@
 """Testes de segurança e do histórico de versões. Rode da raiz do projeto: python tests/test_seguranca.py"""
-import io, os, sys, tempfile, zipfile
+import io, json, os, sys, tempfile, zipfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TMP = tempfile.mkdtemp(prefix='exifboost_test_')
+TMP = tempfile.mkdtemp(prefix='tagflow_test_')
 sys.path.insert(0, RAIZ)
-os.environ.update(EXIFBOOST_ACCESS_CODES='rfa=codigo-rfa-123,clientea=codigo-cli-456', EXIFBOOST_DATA_DIR=TMP + '/data',
-                  EXIFBOOST_UPLOAD_DIR=TMP + '/up', SECRET_KEY='x' * 32)
+os.environ.update(TAGFLOW_ACCESS_CODES='rfa=codigo-rfa-123,clientea=codigo-cli-456', TAGFLOW_DATA_DIR=TMP + '/data',
+                  TAGFLOW_UPLOAD_DIR=TMP + '/up', SECRET_KEY='x' * 32)
 import app  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -68,6 +68,28 @@ ok(os.path.exists(TMP + '/alvo/importante.txt'), '/clear não apaga arquivos for
 c2.post('/logout', environ_overrides=e2)
 ok(c2.get('/models', environ_overrides=e2).status_code == 401, 'depois de sair, 401')
 ok(c.get('/health', environ_overrides=e).headers.get('X-Content-Type-Options') == 'nosniff', 'cabeçalhos de segurança presentes')
+
+# --- compatibilidade com instalações antigas (nomes anteriores)
+import subprocess  # noqa: E402
+
+
+def rodar_py(codigo, env_extra, home):
+    env = {k: v for k, v in os.environ.items() if not k.startswith(('TAGFLOW_', 'EXIFBOOST_', 'CRAZYPRO_'))}
+    env.update(env_extra, HOME=home, PYTHONPATH=RAIZ)
+    return subprocess.run([sys.executable, '-c', codigo], capture_output=True, text=True, env=env, cwd=RAIZ).stdout.strip()
+
+
+home = tempfile.mkdtemp(prefix='tagflow_home_')
+ok(rodar_py('import app; print(app.RETENTION_HOURS)', {'EXIFBOOST_RETENTION_HOURS': '7'}, home) == '7.0', 'variável EXIFBOOST_* antiga continua valendo')
+ok(rodar_py('import app; print(app.RETENTION_HOURS)', {'CRAZYPRO_RETENTION_HOURS': '5'}, home) == '5.0', 'variável CRAZYPRO_* antiga continua valendo')
+ok(rodar_py('import app; print(app.RETENTION_HOURS)', {'TAGFLOW_RETENTION_HOURS': '3', 'EXIFBOOST_RETENTION_HOURS': '7'}, home) == '3.0', 'TAGFLOW_* tem prioridade')
+for antiga in ('.exifboost_pro', '.crazypro_rfa'):
+    h = tempfile.mkdtemp(prefix='tagflow_home_')
+    os.makedirs(os.path.join(h, antiga)); json.dump({'Modelo Antigo': {}}, open(os.path.join(h, antiga, 'models.json'), 'w'))
+    cod = "import app; print(list(app.app.test_client().get('/models').json))"
+    ok(rodar_py(cod, {}, h) == "['Modelo Antigo']", f'modelos da pasta antiga {antiga} aparecem no TagFlow')
+    cod2 = "import app; c=app.app.test_client(); c.post('/models',json={'name':'Novo','meta':{}}); print(sorted(c.get('/models').json)); import os; print(os.path.exists(app.MODELS_FILE))"
+    ok(rodar_py(cod2, {}, h) == "['Modelo Antigo', 'Novo']\nTrue", f'ao salvar, migra de {antiga} para ~/.tagflow sem perder nada')
 
 print('\nTODOS OS TESTES PASSARAM' if not falhas else f'\n{falhas} TESTE(S) FALHARAM')
 sys.exit(1 if falhas else 0)

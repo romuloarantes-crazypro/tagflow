@@ -9,15 +9,18 @@ from datetime import datetime, timedelta
 _BASE = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
 app = Flask(__name__, template_folder=os.path.join(_BASE, 'templates'), static_folder=os.path.join(_BASE, 'static'))
 
-APP_NAME = 'ExifBoost Pro'
+APP_NAME = 'TagFlow'
 
 def _env(name, default=''):
-    # EXIFBOOST_* é o nome atual; CRAZYPRO_* continua valendo para instalações antigas
-    return os.environ.get('EXIFBOOST_' + name) or os.environ.get('CRAZYPRO_' + name) or default
+    # TAGFLOW_* é o nome atual; EXIFBOOST_* e CRAZYPRO_* continuam valendo para instalações antigas
+    for prefixo in ('TAGFLOW_', 'EXIFBOOST_', 'CRAZYPRO_'):
+        valor = os.environ.get(prefixo + name)
+        if valor: return valor
+    return default
 
 # ---- Modo online (hospedado) x modo local --------------------------------------
-# Online: EXIFBOOST_ENV=production, SECRET_KEY e EXIFBOOST_ACCESS_CODES são obrigatórios.
-# EXIFBOOST_ACCESS_CODES="equipe1=codigo-secreto-1,equipe2=codigo-secreto-2"
+# Online: TAGFLOW_ENV=production, SECRET_KEY e TAGFLOW_ACCESS_CODES são obrigatórios.
+# TAGFLOW_ACCESS_CODES="equipe1=codigo-secreto-1,equipe2=codigo-secreto-2"
 # Cada código abre um espaço de trabalho separado (modelos salvos isolados).
 PRODUCTION = _env('ENV').lower() == 'production' or bool(os.environ.get('RAILWAY_ENVIRONMENT'))
 
@@ -29,11 +32,11 @@ def _parse_access_codes(raw):
         ws, sep, code = item.partition('=')
         ws, code = ws.strip().lower(), code.strip()
         if not sep or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,39}', ws):
-            raise RuntimeError(f"EXIFBOOST_ACCESS_CODES inválido perto de {item[:20]!r}: use equipe=codigo,equipe2=codigo2 (equipe só com letras minúsculas, números, - e _)")
+            raise RuntimeError(f"TAGFLOW_ACCESS_CODES inválido perto de {item[:20]!r}: use equipe=codigo,equipe2=codigo2 (equipe só com letras minúsculas, números, - e _)")
         if len(code) < 8:
             raise RuntimeError(f"O código da equipe '{ws}' tem menos de 8 caracteres.")
         if ws in out or code in out.values():
-            raise RuntimeError(f"Equipe ou código repetido em EXIFBOOST_ACCESS_CODES ('{ws}').")
+            raise RuntimeError(f"Equipe ou código repetido em TAGFLOW_ACCESS_CODES ('{ws}').")
         out[ws] = code
     return out
 
@@ -44,11 +47,11 @@ if PRODUCTION:
     if len(_secret) < 16:
         raise RuntimeError('Versão online: defina a variável SECRET_KEY com pelo menos 16 caracteres aleatórios.')
     if not AUTH_ENABLED:
-        raise RuntimeError('Versão online: defina EXIFBOOST_ACCESS_CODES (equipe=codigo,...). O acesso não pode ficar aberto.')
+        raise RuntimeError('Versão online: defina TAGFLOW_ACCESS_CODES (equipe=codigo,...). O acesso não pode ficar aberto.')
     from werkzeug.middleware.proxy_fix import ProxyFix
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
-app.secret_key = _secret or 'crazypro-rfa-2026'
+app.secret_key = _secret or 'tagflow-local-dev'
 app.config.update(
     MAX_CONTENT_LENGTH=int(float(_env('MAX_UPLOAD_MB', '200')) * 1024 * 1024),
     SESSION_COOKIE_HTTPONLY=True,
@@ -80,14 +83,15 @@ def inject_version():
     return {'app_version': APP_VERSION}
 
 _home = os.path.expanduser('~')
-UPLOAD_BASE = _env('UPLOAD_DIR') or os.path.join(tempfile.gettempdir(), 'exifboost_uploads')
-DATA_DIR = _env('DATA_DIR') or os.path.join(_home, '.exifboost_pro')
+UPLOAD_BASE = _env('UPLOAD_DIR') or os.path.join(tempfile.gettempdir(), 'tagflow_uploads')
+DATA_DIR = _env('DATA_DIR') or os.path.join(_home, '.tagflow')
 MODELS_FILE = _env('MODELS_FILE') or os.path.join(DATA_DIR, 'models.json')
+OLD_EXIFBOOST_MODELS_FILE = os.path.join(_home, '.exifboost_pro', 'models.json')
 OLD_HOME_MODELS_FILE = os.path.join(_home, '.crazypro_rfa', 'models.json')
 LEGACY_MODELS_FILE = '/tmp/cp_models.json'
 RETENTION_HOURS = float(_env('RETENTION_HOURS', '24'))
 _contact = _env('CONTACT').strip()
-NOMINATIM_UA = 'ExifBoost-Pro/1.0' + (f' ({_contact})' if _contact else '')
+NOMINATIM_UA = 'TagFlow/1.0' + (f' ({_contact})' if _contact else '')
 SUPPORTED = {'.jpg','.jpeg','.tiff','.tif','.dng','.nef','.raf','.crw','.raw','.png'}
 
 try:
@@ -184,7 +188,7 @@ def models_path():
 def load_models():
     path = models_path()
     if not os.path.exists(path) and path == MODELS_FILE:
-        for old in (OLD_HOME_MODELS_FILE, LEGACY_MODELS_FILE):
+        for old in (OLD_EXIFBOOST_MODELS_FILE, OLD_HOME_MODELS_FILE, LEGACY_MODELS_FILE):
             if os.path.exists(old): return load_json(old)
     return load_json(path)
 
@@ -641,7 +645,7 @@ def download_all(sid):
         for f in files:
             zf.write(os.path.join(out_dir,f), f)
     buf.seek(0)
-    return send_file(buf, as_attachment=True, download_name='exifboost_fotos.zip', mimetype='application/zip')
+    return send_file(buf, as_attachment=True, download_name='tagflow_fotos.zip', mimetype='application/zip')
 
 @app.route('/list_output/<sid>')
 def list_output(sid):
@@ -857,5 +861,5 @@ def health(): return jsonify({'status':'ok','version':APP_VERSION})
 
 if __name__=='__main__':
     port=int(os.environ.get('PORT',5000))
-    # Por padrão só este computador acessa o app. EXIFBOOST_HOST=0.0.0.0 libera para a rede local.
+    # Por padrão só este computador acessa o app. TAGFLOW_HOST=0.0.0.0 libera para a rede local.
     app.run(debug=False,host=_env('HOST','127.0.0.1'),port=port)

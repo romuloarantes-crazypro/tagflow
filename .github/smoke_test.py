@@ -15,7 +15,7 @@ for _ in range(60):
 else:
     sys.exit('o app não respondeu em 2 minutos')
 
-assert 'ExifBoost Pro' in s.get(base + '/').text, 'tela inicial sem o nome do app'
+assert 'TagFlow' in s.get(base + '/').text, 'tela inicial sem o nome do app'
 v = s.get(base + '/versoes')
 assert v.status_code == 200 and 'Histórico de versões' in v.text, 'página /versoes indisponível'
 assert s.get(base + '/health').json().get('version'), 'versão ausente em /health'
@@ -31,6 +31,6 @@ assert res['ok'], res
 saida = s.get(f"{base}/download_file/{r.json()['sid']}/{res['out']}")
 assert saida.status_code == 200, saida.status_code
 exif = piexif.load(saida.content)
-assert exif['0th'][piexif.ImageIFD.Software] == b'ExifBoost Pro', 'Software incorreto'
+assert exif['0th'][piexif.ImageIFD.Software] == b'TagFlow', 'Software incorreto'
 assert piexif.GPSIFD.GPSLatitude in exif['GPS'], 'GPS não gravado'
 print('TESTE DE FUMACA OK')

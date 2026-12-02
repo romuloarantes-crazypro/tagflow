@@ -1,4 +1,4 @@
-# ExifBoost Pro — guia para o agente
+# TagFlow — guia para o agente
 
 App Flask (Python) que grava EXIF/IPTC/XMP em fotos. Roda local (Mac, Windows `.exe`) ou online (login por equipe). Respostas ao usuário sempre em português.
 
@@ -24,4 +24,4 @@ A página pública `/versoes` lê o `releases.json`; o rodapé mostra `v<versão
 O rollback não desinstala versões que as pessoas já baixaram.
 
 ## Limites conhecidos
-- Subdomínio `exifboost.rfamarketing.com.br`, Cloudflare e Supabase **não foram configurados**: a Cloudflare Pages/Workers não roda este app Flask (Pillow, disco, CPU) e as conexões desta sessão não alcançam DNS nem a HostGator.
+- Subdomínio (pedido antes do nome TagFlow como `exifboost.rfamarketing.com.br`; ajustar o nome se for criado), Cloudflare e Supabase **não foram configurados**: a Cloudflare Pages/Workers não roda este app Flask (Pillow, disco, CPU) e as conexões desta sessão não alcançam DNS nem a HostGator.
