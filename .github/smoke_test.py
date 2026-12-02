@@ -16,6 +16,9 @@ else:
     sys.exit('o app não respondeu em 2 minutos')
 
 assert 'ExifBoost Pro' in s.get(base + '/').text, 'tela inicial sem o nome do app'
+v = s.get(base + '/versoes')
+assert v.status_code == 200 and 'Histórico de versões' in v.text, 'página /versoes indisponível'
+assert s.get(base + '/health').json().get('version'), 'versão ausente em /health'
 buf = io.BytesIO()
 Image.new('RGB', (400, 300), 'red').save(buf, 'JPEG')
 r = s.post(base + '/upload', files={'files': ('teste.jpg', buf.getvalue(), 'image/jpeg')})

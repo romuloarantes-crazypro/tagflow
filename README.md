@@ -72,6 +72,10 @@ O `Procfile` e o `railway.json` já estão prontos para publicar no Railway (`gu
 - Modelos salvos ficam em arquivo (pasta do usuário no modo local, `EXIFBOOST_DATA_DIR` no modo online).
 - Endereços e coordenadas são consultados no OpenStreetMap (Nominatim) e CEPs no ViaCEP, BrasilAPI e OpenCEP.
 
+## Versões
+
+O histórico de cada versão (por que mudou e o resultado) fica em `releases.json` e aparece na página `/versoes` do app, pelo link `Histórico de versões` no rodapé. Cada nova versão só é publicada depois de aprovação manual no GitHub. O passo a passo para o time está em `CLAUDE.md`.
+
 ## Direitos
 
 © RFA Marketing Digital — CNPJ 64.810.923/0001-91. Todos os direitos reservados.

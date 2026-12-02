@@ -57,6 +57,28 @@ app.config.update(
     PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
 )
 
+def load_releases():
+    # histórico de versões: a primeira entrada é a mais recente (ver releases.json e CLAUDE.md)
+    try:
+        with open(os.path.join(_BASE, 'releases.json'), encoding='utf-8') as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+_RELEASES_DATA = load_releases()
+RELEASES = _RELEASES_DATA.get('releases') or []
+REVERSOES = _RELEASES_DATA.get('reversoes') or []
+
+def current_release():
+    return next((r for r in RELEASES if r.get('status', 'estavel') != 'revertida'), None)
+
+APP_VERSION = (current_release() or {}).get('version', '0.0.0')
+
+@app.context_processor
+def inject_version():
+    return {'app_version': APP_VERSION}
+
 _home = os.path.expanduser('~')
 UPLOAD_BASE = _env('UPLOAD_DIR') or os.path.join(tempfile.gettempdir(), 'exifboost_uploads')
 DATA_DIR = _env('DATA_DIR') or os.path.join(_home, '.exifboost_pro')
@@ -575,7 +597,6 @@ def apply():
         if not name or not os.path.isfile(src): results.append({'file':str(fname)[:100],'ok':False,'msg':'não encontrado'}); continue
         fname=name
         # Get base name — remove ALL known image extensions safely
-        import re
         orig_base = re.sub(r'\.(jpg|jpeg|png|tif|tiff|dng|nef|raf|crw|raw)$', '', fname, flags=re.IGNORECASE)
         # If no extension was removed, use splitext as fallback
         if orig_base == fname:
@@ -782,7 +803,7 @@ def _login_fail(ip):
     if rec['n'] >= LOGIN_LIMIT: rec['until'] = now + LOGIN_LOCK; rec['n'] = 0; rec['first'] = now
     _login_fails[ip] = rec
 
-OPEN_ENDPOINTS = {'login', 'logout', 'health', 'static'}
+OPEN_ENDPOINTS = {'login', 'logout', 'health', 'static', 'versoes'}
 
 @app.before_request
 def require_login():
@@ -827,8 +848,12 @@ def logout():
     session.clear()
     return jsonify({'ok': True})
 
+@app.route('/versoes')
+def versoes():
+    return render_template('versoes.html', icon=ICON_B64, releases=RELEASES, reversoes=REVERSOES, atual=current_release())
+
 @app.route('/health')
-def health(): return jsonify({'status':'ok','version':'6.0'})
+def health(): return jsonify({'status':'ok','version':APP_VERSION})
 
 if __name__=='__main__':
     port=int(os.environ.get('PORT',5000))

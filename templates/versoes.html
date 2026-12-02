@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ExifBoost Pro — Histórico de versões</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e3a5f;--blue:#2e6da4;--light:#5ba3d9;--pale:#d6eaf8;--bg:#f0f4f8;--surface:#fff;--border:#dde4ed;--text:#1a2535;--muted:#6b7a95;--green:#16a34a;--amber:#b45309;--shadow:0 1px 4px rgba(30,58,95,.08),0 8px 28px rgba(30,58,95,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.55;padding:24px 16px 48px}
+.wrap{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);padding:3px;background:#fff;object-fit:contain}
+.brand{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.6px;color:var(--navy);line-height:1.1}
+.brand span{color:var(--light)}
+.sub{font-size:11px;color:var(--muted)}
+.voltar{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none}
+.voltar:hover{text-decoration:underline}
+h1{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.intro{font-size:12px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px}
+.card.revertida{opacity:.8}
+.topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.versao{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px;color:var(--navy)}
+.meta{font-size:12px;color:var(--muted)}
+.meta code{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bg);padding:1px 6px;border-radius:5px;color:var(--text)}
+.selo{font-size:10px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:20px}
+.selo.atual{background:#dcfce7;color:var(--green)}
+.selo.rev{background:#fef3c7;color:var(--amber)}
+h2{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:12px 0 3px}
+p{font-size:13px;color:var(--text)}
+.nota{margin-top:10px;font-size:12px;color:var(--amber)}
+.rev-lista{list-style:none;margin-top:6px}
+.rev-lista li{font-size:12px;padding:6px 0;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    {% if icon %}<img class="logo" src="{{ icon }}" alt="">{% endif %}
+    <div><div class="brand">ExifBoost <span>Pro</span></div><div class="sub">RFA Marketing Digital</div></div>
+    <a class="voltar" href="/">← Voltar ao app</a>
+  </header>
+
+  <h1>Histórico de versões</h1>
+  <p class="intro">O que mudou em cada versão publicada, por quê, e o que isso entregou na prática.</p>
+
+  {% if reversoes %}
+  <div class="card">
+    <h2 style="margin-top:0">Reversões</h2>
+    <ul class="rev-lista">
+      {% for r in reversoes %}
+      <li><strong>{{ r.data }}</strong> · v{{ r.de }} → v{{ r.para }}{% if r.motivo %} · {{ r.motivo }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% for r in releases %}
+  <section class="card{% if r.status == 'revertida' %} revertida{% endif %}">
+    <div class="topo">
+      <span class="versao">v{{ r.version }}</span>
+      {% if atual and r.version == atual.version %}<span class="selo atual">Versão atual</span>{% endif %}
+      {% if r.status == 'revertida' %}<span class="selo rev">Revertida</span>{% endif %}
+      <span class="meta">{{ r.date[8:10] }}/{{ r.date[5:7] }}/{{ r.date[0:4] }}{% if r.commit %} · commit <code>{{ r.commit[:7] }}</code>{% endif %}</span>
+    </div>
+    <h2>Por que foi alterado</h2>
+    <p>{{ r.por_que }}</p>
+    <h2>Resultado da alteração</h2>
+    <p>{{ r.resultado }}</p>
+    {% if r.nota %}<p class="nota">{{ r.nota }}</p>{% endif %}
+  </section>
+  {% else %}
+  <div class="card"><p>Nenhuma versão registrada ainda.</p></div>
+  {% endfor %}
+</div>
+</body>
+</html>

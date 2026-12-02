@@ -1,0 +1,12 @@
+{
+  "reversoes": [],
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "status": "estavel",
+      "por_que": "Reunir em uma única versão estável tudo o que foi construído até aqui: uma ferramenta de metadados para as fotos do Perfil da Empresa no Google, segura para ser compartilhada e alinhada às políticas do Google.",
+      "resultado": "O ExifBoost Pro grava EXIF, IPTC e XMP preservando a data original da foto, gera os formatos do Google Meu Negócio com aviso do limite de 5 MB, tem login por equipe na versão online, correções de segurança nos caminhos de arquivo e instalador .exe para Windows."
+    }
+  ]
+}

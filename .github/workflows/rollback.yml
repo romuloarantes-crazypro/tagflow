@@ -1,0 +1,29 @@
+name: Rollback para uma versão anterior
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão para restaurar como a atual (ex.: 1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  rollback:
+    name: Restaurar versão (exige aprovação manual)
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Marcar a versão escolhida como a mais recente
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          if [[ ! "$VERSAO" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::Use o formato X.Y.Z"; exit 1; fi
+          gh release view "v$VERSAO" --repo "$GITHUB_REPOSITORY" >/dev/null || { echo "::error::A versão v$VERSAO não existe nos lançamentos"; exit 1; }
+          gh release edit "v$VERSAO" --repo "$GITHUB_REPOSITORY" --latest
+          echo "### Rollback: v$VERSAO agora é a versão mais recente para download" >> "$GITHUB_STEP_SUMMARY"
+          echo "Execução \`$GITHUB_RUN_ID\`. Registre a reversão em releases.json (veja CLAUDE.md)." >> "$GITHUB_STEP_SUMMARY"
