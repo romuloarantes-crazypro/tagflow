@@ -24,4 +24,4 @@ A página pública `/versoes` lê o `releases.json`; o rodapé mostra `v<versão
 O rollback não desinstala versões que as pessoas já baixaram.
 
 ## Limites conhecidos
-- Subdomínio (pedido antes do nome TagFlow como `exifboost.rfamarketing.com.br`; ajustar o nome se for criado), Cloudflare e Supabase **não foram configurados**: a Cloudflare Pages/Workers não roda este app Flask (Pillow, disco, CPU) e as conexões desta sessão não alcançam DNS nem a HostGator.
+- Subdomínio `tagflow.rfamarketing.com.br` (pedido antes como `exifboost.…`), Cloudflare e Supabase **não foram configurados**; o app não usa banco de dados: a Cloudflare Pages/Workers não roda este app Flask (Pillow, disco, CPU) e as conexões desta sessão não alcançam DNS nem a HostGator.
