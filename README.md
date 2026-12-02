@@ -17,7 +17,7 @@ Ferramenta da **RFA Marketing Digital** para gravar metadados (EXIF, IPTC e XMP)
 ## Instalar no Mac
 
 1. Instale o Python 3 em python.org (se ainda não tiver).
-2. Baixe o ZIP do projeto: `https://github.com/romuloarantes-crazypro/tagflow/archive/refs/heads/main.zip` e extraia a pasta onde quiser.
+2. Baixe o ZIP do projeto: `https://github.com/romuloarantes-crazypro/crazypro-rfa/archive/refs/heads/main.zip` e extraia a pasta onde quiser.
 3. Na primeira vez, o macOS bloqueia arquivos baixados da internet: clique com o botão direito em `INICIAR_MAC.command`, escolha **Abrir** e confirme **Abrir** de novo. Nas vezes seguintes basta dar duplo clique.
    - Se aparecer "permissão negada", abra o Terminal na pasta e rode `chmod +x INICIAR_MAC.command ATUALIZAR_MAC.command`.
 4. Na primeira execução ele prepara um ambiente próprio e instala as dependências (cerca de 1 minuto, precisa de internet). O app abre em `http://127.0.0.1:8080`.
@@ -29,7 +29,7 @@ O app abre só no seu computador. Para liberar para outros aparelhos da rede loc
 
 **Opção mais simples (não precisa instalar o Python):**
 
-1. Baixe o `TagFlow.exe`: `https://github.com/romuloarantes-crazypro/tagflow/releases/latest/download/TagFlow.exe`
+1. Baixe o `TagFlow.exe` na página de lançamentos, na versão mais recente (em "Assets"): `https://github.com/romuloarantes-crazypro/crazypro-rfa/releases`
 2. Dê duplo clique. O app abre no navegador, em `http://127.0.0.1:8080`. Para encerrar, feche a janela preta.
 3. O arquivo não é assinado digitalmente, então o Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**. O antivírus também pode pedir confirmação.
 4. Para atualizar, baixe o `.exe` de novo: cada nova versão aprovada gera um `.exe` novo. Os modelos salvos ficam em `C:\Users\SEU-USUARIO\.tagflow` e não se perdem.
@@ -37,7 +37,7 @@ O app abre só no seu computador. Para liberar para outros aparelhos da rede loc
 **Opção com Python (instala em uma pasta):**
 
 1. Instale o Python em python.org, marcando **Add Python to PATH**.
-2. Baixe o ZIP do projeto: `https://github.com/romuloarantes-crazypro/tagflow/archive/refs/heads/main.zip` e extraia.
+2. Baixe o ZIP do projeto: `https://github.com/romuloarantes-crazypro/crazypro-rfa/archive/refs/heads/main.zip` e extraia.
 3. Dê duplo clique em `INSTALAR_WINDOWS.bat`. Ele instala em `D:\TagFlow` (ou `C:\TagFlow`, se não houver disco D) e cria o atalho **TagFlow** na Área de Trabalho.
 4. Para atualizar, baixe o ZIP de novo e rode o instalador outra vez.
 

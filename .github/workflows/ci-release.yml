@@ -4,6 +4,11 @@ on:
   pull_request:
   push:
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: 'Publicar a versão nova do releases.json (só na main)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -95,7 +100,8 @@ jobs:
   publicar:
     name: Publicar a versão (exige aprovação manual)
     needs: [verificar, windows]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verificar.outputs.novo == 'true'
+    # Só publica por execução manual (Actions > Run workflow, com "publicar" marcado) na main, e só se a versão for nova.
+    if: github.event_name == 'workflow_dispatch' && inputs.publicar && github.ref == 'refs/heads/main' && needs.verificar.outputs.novo == 'true'
     runs-on: ubuntu-latest
     # O ambiente "production" precisa ter "Required reviewers" configurado em
     # Settings > Environments. Sem isso o GitHub não pede aprovação.
