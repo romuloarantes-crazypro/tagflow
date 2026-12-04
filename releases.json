@@ -2,6 +2,13 @@
   "reversoes": [],
   "releases": [
     {
+      "version": "1.1.1",
+      "date": "2026-12-04",
+      "status": "estavel",
+      "por_que": "No novo layout, o botão que grava os metadados nas fotos e os formatos aceitos pelo Google Meu Negócio estavam escondidos atrás de um botão chamado só Exportar, e quem usava não os encontrava.",
+      "resultado": "O botão do topo agora se chama Gravar metadados e exportar, e há um botão 3D no fim da aba Direitos. A janela mostra primeiro os formatos de saída, com o Original sem redimensionar em primeiro, e tem um rodapé fixo com Gravar metadados, Baixar JPG e Baixar ZIP. Uma barra de progresso de 0 a 100% acompanha a gravação foto a foto. As etapas passam a ser Importar, Preencher, Gravar e Baixar. O favicon agora usa o ícone do TagFlow."
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-03",
       "status": "estavel",
