@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TagFlow — RFA Marketing Digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,9 +170,15 @@ html[data-theme="dark"] .xp-warn{background:#2a2108;border-color:#6b5310;color:#
 .xp-more>summary{cursor:pointer;padding:12px 0;font-size:13px;font-weight:600;color:var(--navy)}
 .xp-more[open]>summary{border-bottom:1px solid var(--border);margin-bottom:12px}
 .xp-more .fg{margin-bottom:14px}
-.xp-prog-top{display:flex;justify-content:space-between;font-size:11px;color:var(--navy);font-weight:600;margin:12px 0 4px}
-.xp-prog{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
-.xp-prog>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--light));transition:width .3s;border-radius:4px}
+.xp-progress{padding:12px 22px 0;background:var(--surface);border-top:1px solid var(--border)}
+.xp-prog-top{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--navy);font-weight:600;margin:0 0 6px}
+.xp-prog-top span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xp-prog-top span:last-child{font-family:'Syne',sans-serif;font-size:15px}
+.xp-prog{height:12px;background:var(--border);border-radius:6px;overflow:hidden}
+.xp-prog>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--light));transition:width .35s ease;border-radius:6px}
+.xp-progress.done .xp-prog>div{background:var(--green)}
+.xp-progress.done .xp-prog-top span:last-child{color:var(--green)}
+.xp-progress+.modal-foot{border-top:none}
 .modal-foot{display:flex;gap:10px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--border);background:var(--surface)}
 .modal-foot .btn-process{flex:2 1 260px;width:auto;margin:0;padding:13px 16px;font-size:14px}
 .modal-foot .btn-dl{flex:1 1 120px;justify-content:center;padding:12px 14px;font-size:13px;font-weight:600;border:1.5px solid var(--primary);background:var(--surface);color:var(--navy);border-radius:var(--r2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -178,10 +186,20 @@ html[data-theme="dark"] .xp-warn{background:#2a2108;border-color:#6b5310;color:#
 .modal-foot .btn-dl:disabled{opacity:.45;cursor:not-allowed;border-color:var(--border2)}
 .modal-box{min-height:0}
 .modal-body{min-height:0}
-.right-foot{padding:0;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0}
-.right-foot .btn-process{margin:0;width:100%;min-height:56px;padding:0 20px;font-size:15px;border-radius:0;box-shadow:none;transform:none}
-.right-foot .btn-process:hover:not(:disabled){transform:none;filter:brightness(1.1)}
-.right-foot .btn-process:disabled{opacity:1;background:var(--border);color:var(--muted)}
+.cta-gravar{margin:34px 0 10px;text-align:center}
+.cta-gravar p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.btn-3d{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:270px;max-width:100%;padding:17px 30px;border:none;border-radius:20px;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.2px;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#4a90d0 0%,#2e6da4 55%,#1e3a5f 100%);
+  box-shadow:0 7px 0 #122741,0 14px 24px rgba(18,39,65,.38),inset 0 2px 0 rgba(255,255,255,.35);
+  transition:transform .08s,box-shadow .08s,filter .15s}
+.btn-3d svg{width:19px;height:19px;fill:currentColor;stroke:none;flex-shrink:0}
+.btn-3d:hover:not(:disabled){filter:brightness(1.08)}
+.btn-3d:active:not(:disabled){transform:translateY(6px);box-shadow:0 1px 0 #122741,0 5px 10px rgba(18,39,65,.3),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-3d:focus-visible{outline:3px solid var(--light);outline-offset:4px}
+.btn-3d:disabled{background:var(--border);color:var(--muted);box-shadow:0 7px 0 var(--border2);cursor:not-allowed}
+html[data-theme="dark"] .btn-3d{color:#08121f;background:linear-gradient(180deg,#8cc6ee 0%,#5ba3d9 55%,#4189c2 100%);box-shadow:0 7px 0 #2a5f8c,0 14px 24px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.4)}
+html[data-theme="dark"] .btn-3d:active:not(:disabled){box-shadow:0 1px 0 #2a5f8c,0 5px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35)}
+html[data-theme="dark"] .btn-3d:disabled{background:var(--border);color:var(--muted);box-shadow:0 7px 0 var(--border2)}
 
 /* RODAPÉ */
 .app-footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:36px;padding:6px 20px;background:var(--rail);color:var(--rail-fg);font-size:11px;flex-shrink:0}
@@ -556,13 +574,17 @@ html[data-theme="dark"] .leaflet-tile{filter:brightness(.8) contrast(1.05) satur
               </div>
             </div>
 
+            <div class="cta-gravar">
+              <p>Preencheu tudo? Agora é só gravar os metadados dentro das fotos selecionadas.</p>
+              <button type="button" class="btn-3d" id="btnGravarRight" onclick="openModal('export')" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Importe e selecione fotos</span>
+              </button>
+            </div>
+
             
 </div>
 </div>
 
-      </div>
-      <div class="right-foot">
-        <button type="button" class="btn-process" id="btnGravarRight" onclick="openModal('export')" disabled><span>Importe e selecione fotos</span></button>
       </div>
     </aside>
   </div>
@@ -654,12 +676,12 @@ html[data-theme="dark"] .leaflet-tile{filter:brightness(.8) contrast(1.05) satur
 
       <p class="xp-hint">O botão <strong>Gravar metadados</strong> escreve GPS, descrição, keywords, categorias e avaliação dentro das fotos selecionadas. A data original de cada foto é preservada. O Google pode ignorar parte dos metadados e não há garantia de posição no ranking: grave somente dados verdadeiros.</p>
 
-      <div id="progressWrap" style="display:none">
-        <div class="xp-prog-top"><span id="progressLabel">Processando...</span><span id="progressPct">0%</span></div>
-        <div class="xp-prog"><div id="progressBar" style="width:0%"></div></div>
-      </div>
       <div id="processResults"></div>
       <div id="downloadResults"></div>
+    </div>
+    <div id="progressWrap" class="xp-progress" style="display:none" role="status" aria-live="polite">
+      <div class="xp-prog-top"><span id="progressLabel">Gravando...</span><span id="progressPct">0%</span></div>
+      <div class="xp-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" style="width:0%"></div></div>
     </div>
     <div class="modal-foot">
       <button type="button" class="btn-process" id="btnProcess" onclick="processarFotos()">⚡ Gravar metadados nas fotos selecionadas</button>
@@ -1286,26 +1308,31 @@ async function processarFotos(){
       `O Google pede que as fotos representem a realidade. Confirma que foram tiradas neste local?`)) return;
   }
 
-  // Reset progress
+  // Barra de progresso 0-100%
   const pw=document.getElementById('progressWrap');
   const pb=document.getElementById('progressBar');
   const pl=document.getElementById('progressLabel');
   const pp=document.getElementById('progressPct');
-  pw.style.display='block'; pb.style.width='0%'; pp.textContent='0%';
-  pl.textContent='Iniciando...';
-  document.getElementById('btnProcess').disabled=true;
+  const bp=document.getElementById('btnProcess');
+  const setProg=(pct,label)=>{
+    pb.style.width=pct+'%'; pp.textContent=pct+'%'; pl.textContent=label;
+    pb.parentElement.setAttribute('aria-valuenow',pct);
+    bp.textContent=pct<100?`⏳ Gravando… ${pct}%`:'✓ Concluído';
+  };
+  pw.classList.remove('done'); pw.style.display='block';
+  document.getElementById('downloadResults').innerHTML='';
+  setProg(0,`Preparando ${sel.length} foto${sel.length>1?'s':''}…`);
+  bp.disabled=true;
   document.getElementById('processResults').innerHTML='';
 
   const meta=getMeta();
   const rename=document.getElementById('renamePattern')?.value||'';
 
-  // Process one by one for real progress
+  // Uma foto por vez, para o progresso ser real
   const results=[];
   for(let i=0;i<sel.length;i++){
     const f=sel[i];
-    pl.textContent=`Processando ${f.name}`;
-    const pct=Math.round(((i)/sel.length)*100);
-    pb.style.width=pct+'%'; pp.textContent=pct+'%';
+    setProg(Math.round((i/sel.length)*100),`Gravando ${i+1} de ${sel.length} · ${f.name}`);
 
     try{
       const res=await fetch('/apply',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -1317,13 +1344,14 @@ async function processarFotos(){
     }catch(e){
       results.push({file:f.name,ok:false,msg:'Erro de conexão'});
     }
+    setProg(Math.round(((i+1)/sel.length)*100),`Gravando ${Math.min(i+2,sel.length)} de ${sel.length}`);
   }
 
   // Complete
-  pb.style.width='100%'; pp.textContent='100%';
-  pl.textContent='Concluído!';
-  setTimeout(()=>{ pw.style.display='none'; },3000);
-  document.getElementById('btnProcess').disabled=false;
+  const okQtd=results.filter(r=>r.ok).length;
+  setProg(100,okQtd===sel.length?`Concluído: ${okQtd} de ${sel.length} fotos gravadas`:`Concluído com avisos: ${okQtd} de ${sel.length} fotos gravadas`);
+  pw.classList.add('done');
+  setTimeout(()=>{ updateExportCount(); },1500);
 
   const ok=results.filter(r=>r.ok).length;
   S.processedFiles=results.filter(r=>r.ok).map(r=>r.out);

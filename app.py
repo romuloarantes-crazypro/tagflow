@@ -1,5 +1,5 @@
 import os, sys, json, shutil, io, zipfile, uuid, re, time, threading, hmac, tempfile
-from flask import Flask, render_template, request, jsonify, send_file, session, redirect, abort
+from flask import Flask, render_template, request, jsonify, send_file, session, redirect, abort, Response
 from werkzeug.utils import secure_filename
 from PIL import Image
 import piexif, requests as req
@@ -98,6 +98,20 @@ try:
     from icon_data import ICON_B64
 except:
     ICON_B64 = ''
+
+def _build_favicon():
+    """Favicon = o mesmo icone do menu, reduzido para 64x64 (PNG)."""
+    try:
+        import base64
+        raw = ICON_B64.split(',', 1)[1] if ',' in ICON_B64 else ICON_B64
+        im = Image.open(io.BytesIO(base64.b64decode(raw))).convert('RGBA')
+        im = im.resize((64, 64), Image.LANCZOS)
+        buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
+        return buf.getvalue()
+    except Exception:
+        return b''
+
+FAVICON_PNG = _build_favicon()
 
 SID_RE = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
 
@@ -807,7 +821,7 @@ def _login_fail(ip):
     if rec['n'] >= LOGIN_LIMIT: rec['until'] = now + LOGIN_LOCK; rec['n'] = 0; rec['first'] = now
     _login_fails[ip] = rec
 
-OPEN_ENDPOINTS = {'login', 'logout', 'health', 'static', 'versoes'}
+OPEN_ENDPOINTS = {'login', 'logout', 'health', 'static', 'versoes', 'favicon'}
 
 @app.before_request
 def require_login():
@@ -855,6 +869,12 @@ def logout():
 @app.route('/versoes')
 def versoes():
     return render_template('versoes.html', icon=ICON_B64, releases=RELEASES, reversoes=REVERSOES, atual=current_release())
+
+@app.route('/favicon.png')
+@app.route('/favicon.ico')
+def favicon():
+    if not FAVICON_PNG: abort(404)
+    return Response(FAVICON_PNG, mimetype='image/png', headers={'Cache-Control': 'public, max-age=86400'})
 
 @app.route('/health')
 def health(): return jsonify({'status':'ok','version':APP_VERSION})
