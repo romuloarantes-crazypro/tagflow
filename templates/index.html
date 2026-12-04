@@ -153,6 +153,34 @@ html[data-theme="dark"] .pill.no{background:#2a2108;color:#fbbf24}
 .modal-head h2{margin:0;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.3px;color:var(--navy);flex:1}
 .modal-body{padding:6px 22px 22px;overflow-y:auto}
 
+/* JANELA EXPORTAR */
+.modal-wide{max-width:640px}
+.modal-body .xp-sel{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px;font-size:13px;color:var(--muted)}
+.xp-sel strong{font-family:'Syne',sans-serif;font-size:26px;color:var(--navy);margin-right:4px;vertical-align:-2px}
+.xp-warn{background:#fff3cd;border:1.5px solid #ffc107;border-radius:var(--r);padding:9px 12px;font-size:12px;color:#7c5200;margin:6px 0}
+html[data-theme="dark"] .xp-warn{background:#2a2108;border-color:#6b5310;color:#fbbf24}
+.xp-step{margin:10px 0 14px}
+.xp-step h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:14px;font-weight:700;color:var(--navy)}
+.xp-n{width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.xp-hint{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.xp-hint code{background:var(--pale);color:var(--navy);padding:1px 5px;border-radius:4px;font-family:var(--mono)}
+.xp-more{border:1px solid var(--border);border-radius:var(--r2);padding:0 14px;margin:0 0 12px;background:var(--panel)}
+.xp-more>summary{cursor:pointer;padding:12px 0;font-size:13px;font-weight:600;color:var(--navy)}
+.xp-more[open]>summary{border-bottom:1px solid var(--border);margin-bottom:12px}
+.xp-more .fg{margin-bottom:14px}
+.xp-prog-top{display:flex;justify-content:space-between;font-size:11px;color:var(--navy);font-weight:600;margin:12px 0 4px}
+.xp-prog{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.xp-prog>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--light));transition:width .3s;border-radius:4px}
+.modal-foot{display:flex;gap:10px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--border);background:var(--surface)}
+.modal-foot .btn-process{flex:2 1 260px;width:auto;margin:0;padding:13px 16px;font-size:14px}
+.modal-foot .btn-dl{flex:1 1 120px;justify-content:center;padding:12px 14px;font-size:13px;font-weight:600;border:1.5px solid var(--primary);background:var(--surface);color:var(--navy);border-radius:var(--r2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.modal-foot .btn-dl:hover:not(:disabled){background:var(--primary);color:var(--on-primary)}
+.modal-foot .btn-dl:disabled{opacity:.45;cursor:not-allowed;border-color:var(--border2)}
+.modal-box{min-height:0}
+.modal-body{min-height:0}
+.right-foot{padding:12px 20px;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0}
+.right-foot .btn-process{margin:0;padding:12px 14px;font-size:13px}
+
 /* RODAPÉ */
 .app-footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:36px;padding:6px 20px;background:var(--rail);color:var(--rail-fg);font-size:11px;flex-shrink:0}
 .app-footer .sp{flex:1}
@@ -316,7 +344,9 @@ html[data-theme="dark"] .leaflet-tile{filter:brightness(.8) contrast(1.05) satur
       <li class="sep" data-n="1"></li>
       <li class="st" data-n="2"><span class="dot">2</span>Preencher</li>
       <li class="sep" data-n="2"></li>
-      <li class="st" data-n="3"><span class="dot">3</span>Exportar</li>
+      <li class="st" data-n="3"><span class="dot">3</span>Gravar</li>
+      <li class="sep" data-n="3"></li>
+      <li class="st" data-n="4"><span class="dot">4</span>Baixar</li>
     </ol>
     <div class="theme-toggle" role="group" aria-label="Tema">
       <button type="button" data-theme-btn="light" aria-pressed="true" onclick="setTheme('light')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>Claro</button>
@@ -325,7 +355,7 @@ html[data-theme="dark"] .leaflet-tile{filter:brightness(.8) contrast(1.05) satur
     <span class="tb-stat"><strong id="hSel">0</strong> sel · <strong id="hTot">0</strong> fotos</span>
     {% if auth %}<span class="tb-stat" title="Equipe conectada">👥 <strong>{{ ws }}</strong></span><button type="button" class="btn btn-ghost btn-sm" onclick="logout()">Sair</button>{% endif %}
     <button type="button" class="btn btn-primary" id="btnExportTop" onclick="openModal('export')" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Exportar</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Gravar metadados e exportar</span>
     </button>
   </header>
 
@@ -529,6 +559,9 @@ html[data-theme="dark"] .leaflet-tile{filter:brightness(.8) contrast(1.05) satur
 </div>
 
       </div>
+      <div class="right-foot">
+        <button type="button" class="btn-process" id="btnGravarRight" onclick="openModal('export')" disabled><span>Importe e selecione fotos</span></button>
+      </div>
     </aside>
   </div>
 
@@ -545,73 +578,21 @@ html[data-theme="dark"] .leaflet-tile{filter:brightness(.8) contrast(1.05) satur
 
 <!-- JANELA: EXPORTAR -->
 <div class="modal" id="modal-export" onclick="if(event.target===this)closeModal('export')">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mt-export">
-    <div class="modal-head"><h2 id="mt-export">Exportar fotos</h2><button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('export')">Fechar</button></div>
+  <div class="modal-box modal-wide" role="dialog" aria-modal="true" aria-labelledby="mt-export">
+    <div class="modal-head"><h2 id="mt-export">Gravar metadados e exportar</h2><button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('export')">Fechar</button></div>
     <div class="modal-body">
-        <div class="rp" id="rp-nome">
-          <div class="form-card">
-            <div class="group">
-              <div class="group-label">Padrão de Renomeação</div>
-              <div class="fg">
-                <input type="text" id="renamePattern" placeholder="empresa_foto_{n}"
-                  oninput="previewRename()"
-                  onkeydown="if(event.key==='Enter'){confirmRename();event.preventDefault()}">
-                <div style="font-size:10px;color:var(--dim);margin-top:4px">Pressione <strong>Enter</strong> para confirmar o padrão</div>
-                <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6">
-                  <code style="background:var(--pale);color:var(--navy);padding:1px 5px;border-radius:4px;font-family:var(--mono)">{n}</code> número &nbsp;
-                  <code style="background:var(--pale);color:var(--navy);padding:1px 5px;border-radius:4px;font-family:var(--mono)">{name}</code> original &nbsp;
-                  <code style="background:var(--pale);color:var(--navy);padding:1px 5px;border-radius:4px;font-family:var(--mono)">{date}</code> data
-                </div>
-              </div>
-              <div id="rnPreview"></div>
-            </div><!-- /group -->
-          </div><!-- /form-card -->
+      <div class="xp-sel">
+        <div><strong id="exportSelCount">0</strong> <span>foto(s) selecionadas</span></div>
+        <div class="xp-sel-btns">
+          <button type="button" class="chip-link" onclick="selectAll();updateExportCount()">Todas</button>
+          <button type="button" class="chip-link" onclick="selectNone();updateExportCount()">Nenhuma</button>
         </div>
+      </div>
+      <div id="selWarn" class="xp-warn" style="display:none">⚠️ Selecione ao menos 1 foto para gravar os metadados.</div>
 
-        <div class="rp" id="rp-export">
-          <div class="form-card">
-          <div class="group">
-
-          <!-- LIMPAR FOTOS -->
-          <div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:var(--r);padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px">
-            <div style="font-size:11px;color:#7c5200;line-height:1.5">
-              <strong>Fotos importadas: <span id="clearCount">0</span></strong><br>
-              Precisa trocar as fotos? Limpe e importe novamente.
-            </div>
-            <button class="btn btn-sm" style="background:#dc2626;color:#fff;border:none;white-space:nowrap" onclick="clearFotos()">🗑 Limpar Fotos</button>
-          </div>
-
-          <!-- SELEÇÃO -->
-          <div class="sel-summary">
-            <div class="sel-count-big" id="exportSelCount">0</div>
-            <div>
-              <div style="font-size:12px;color:var(--muted)">foto(s) selecionadas</div>
-              <div style="display:flex;gap:5px;margin-top:5px">
-                <button class="btn btn-navy btn-sm" onclick="selectAll();updateExportCount()">☑ Todas</button>
-                <button class="btn btn-ghost btn-sm" onclick="selectNone();updateExportCount()">☐ Nenhuma</button>
-              </div>
-            </div>
-          </div>
-          <div id="selWarn" style="display:none;background:#fff3cd;border:1.5px solid #ffc107;border-radius:var(--r);padding:9px 12px;font-size:11px;color:#7c5200;margin-bottom:10px">
-            ⚠️ Selecione ao menos 1 foto para processar.
-          </div>
-
-          <!-- QUALIDADE -->
-          <div class="fg">
-            <label>Qualidade JPEG</label>
-            <div class="qual-row">
-              <input type="range" id="quality" min="80" max="100" value="95" oninput="document.getElementById('qv').textContent=this.value">
-              <span class="qual-val" id="qv">95</span>
-            </div>
-          </div>
-
-          <!-- RESIZE GMN -->
-          <div class="fg" style="background:var(--pale2);border:1.5px solid var(--light);border-radius:var(--r2);padding:11px 13px;margin-bottom:4px">
-            <div style="margin-bottom:8px">
-              <label style="margin:0;font-size:12px;font-weight:700;color:var(--navy)">📐 Formato de saída — Google Meu Negócio</label>
-            </div>
-            <div style="font-size:10px;color:var(--muted);margin-bottom:7px">Selecione o tamanho desejado:</div>
-            <div style="display:flex;flex-direction:column;gap:5px" id="gmnPresetBtns">
+      <section class="xp-step">
+        <h3><span class="xp-n">1</span>Formato de saída — Google Meu Negócio</h3>
+        <div style="display:flex;flex-direction:column;gap:5px" id="gmnPresetBtns">
               <label class="gmn-preset" data-original="1">
                 <input type="radio" name="gmnPreset" value="original" style="display:none">
                 <span class="gmn-preset-icon">🖼️</span>
@@ -645,56 +626,43 @@ html[data-theme="dark"] .leaflet-tile{filter:brightness(.8) contrast(1.05) satur
                 </div>
               </label>
             </div>
-            <div id="gmnCropNote" style="margin-top:8px;font-size:10px;color:var(--dim)">
-              ✂️ Crop centralizado — sem distorção, sem bordas. Original não é alterado.
-            </div>
-            <div id="gmnOriginalWarn" style="display:none;margin-top:8px;background:#fff3cd;border:1.5px solid #ffc107;border-radius:var(--r);padding:8px 10px;font-size:11px;color:#7c5200;line-height:1.5">
+        <div id="gmnCropNote" class="xp-hint">✂️ Crop centralizado, sem distorção e sem bordas. A foto original não é alterada.</div>
+        <div id="gmnOriginalWarn" style="display:none;margin-top:8px;background:#fff3cd;border:1.5px solid #ffc107;border-radius:var(--r);padding:8px 10px;font-size:11px;color:#7c5200;line-height:1.5">
               ⚠️ O Google Meu Negócio aceita fotos de até <strong>5 MB</strong>. Fotos grandes no tamanho original podem ser recusadas. Se isso acontecer, reduza a qualidade JPEG acima ou escolha um dos formatos.
             </div>
-            <!-- campo oculto sempre ativo -->
-            <input type="hidden" id="gmnResize" value="1">
-          </div>
+        <input type="hidden" id="gmnResize" value="1">
+      </section>
 
-          <!-- PASSO 1: PROCESSAR -->
-          <div style="background:var(--pale2);border:1.5px solid var(--light);border-radius:var(--r2);padding:12px 14px;margin-bottom:12px">
-            <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--navy);margin-bottom:6px">PASSO 1 — APLICAR METADADOS</div>
-            <p style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.5">Grava todos os dados (GPS, descrição, keywords, categorias, rating) nas fotos selecionadas. A data original de cada foto é preservada.</p>
-            <p style="font-size:10px;color:var(--dim);margin:-4px 0 10px;line-height:1.5">Os metadados ajudam a organizar e dar contexto às fotos. O Google pode remover ou ignorar parte deles, e não há garantia de ranking. Grave somente dados verdadeiros.</p>
-            <button class="btn-process" id="btnProcess" onclick="processarFotos()" style="font-size:13px;padding:12px">
-              ⚡ PROCESSAR SELECIONADAS
-            </button>
-            <!-- PROGRESS BAR 0-100% -->
-            <div id="progressWrap" style="display:none;margin-top:12px">
-              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--navy);font-weight:600;margin-bottom:4px">
-                <span id="progressLabel">Processando...</span>
-                <span id="progressPct">0%</span>
-              </div>
-              <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden">
-                <div id="progressBar" style="height:100%;background:linear-gradient(90deg,var(--navy),var(--blue));width:0%;transition:width .3s;border-radius:4px"></div>
-              </div>
-            </div>
-            <div id="processResults" style="margin-top:8px"></div>
+      <details class="xp-more">
+        <summary>Qualidade JPEG e nome dos arquivos</summary>
+        <div class="fg">
+          <label for="quality">Qualidade JPEG</label>
+          <div class="qual-row">
+            <input type="range" id="quality" min="80" max="100" value="95" oninput="document.getElementById('qv').textContent=this.value">
+            <span class="qual-val" id="qv">95</span>
           </div>
-
-          <!-- PASSO 2: EXPORTAR -->
-          <div style="background:var(--panel);border:1.5px solid var(--border);border-radius:var(--r2);padding:12px 14px">
-            <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--navy);margin-bottom:6px">PASSO 2 — BAIXAR IMAGENS</div>
-            <p style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.5">Após processar, clique para baixar as fotos em JPG no formato selecionado acima.</p>
-            <div style="display:flex;flex-direction:column;gap:8px">
-              <button class="btn-process" onclick="downloadFotos()" style="font-size:13px;padding:12px;margin-top:0;background:linear-gradient(135deg,#1a7a4a,#27ae60)">
-                ⬇ BAIXAR FOTOS (JPG)
-              </button>
-              <button class="btn-process" onclick="downloadZip()" style="font-size:13px;padding:12px;margin-top:0;background:linear-gradient(135deg,#5a5a8a,#3d3d6b)">
-                🗜 BAIXAR EM ZIP
-              </button>
-            </div>
-            <div id="downloadResults" style="margin-top:8px"></div>
-          </div>
-        </div><!-- /group -->
-          </div><!-- /form-card -->
         </div>
+        <div class="fg">
+          <label for="renamePattern">Padrão de renomeação</label>
+          <input type="text" id="renamePattern" placeholder="empresa_foto_{n}" oninput="previewRename()" onkeydown="if(event.key==='Enter'){confirmRename();event.preventDefault()}">
+          <div class="xp-hint">Pressione <strong>Enter</strong> para confirmar. Use <code>{n}</code> número, <code>{name}</code> nome original e <code>{date}</code> data.</div>
+          <div id="rnPreview"></div>
+        </div>
+      </details>
 
-        
+      <p class="xp-hint">O botão <strong>Gravar metadados</strong> escreve GPS, descrição, keywords, categorias e avaliação dentro das fotos selecionadas. A data original de cada foto é preservada. O Google pode ignorar parte dos metadados e não há garantia de posição no ranking: grave somente dados verdadeiros.</p>
+
+      <div id="progressWrap" style="display:none">
+        <div class="xp-prog-top"><span id="progressLabel">Processando...</span><span id="progressPct">0%</span></div>
+        <div class="xp-prog"><div id="progressBar" style="width:0%"></div></div>
+      </div>
+      <div id="processResults"></div>
+      <div id="downloadResults"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-process" id="btnProcess" onclick="processarFotos()">⚡ Gravar metadados nas fotos selecionadas</button>
+      <button type="button" class="btn btn-dl" id="btnDlJpg" onclick="downloadFotos()" disabled>⬇ Baixar JPG</button>
+      <button type="button" class="btn btn-dl" id="btnDlZip" onclick="downloadZip()" disabled>🗜 Baixar ZIP</button>
     </div>
   </div>
 </div>
@@ -889,9 +857,10 @@ function setTheme(t){
 }
 function updateStepper(){
   const temFotos=S.files.length>0, pronto=(S.processedFiles||[]).length>0;
-  const exportando=document.getElementById('modal-export').classList.contains('show');
-  const tudo=pronto&&temFotos&&!exportando;
-  const atual=tudo?4:(exportando?3:(temFotos?2:1));
+  const abertaExport=document.getElementById('modal-export').classList.contains('show');
+  let atual=temFotos?2:1;
+  if(abertaExport) atual=pronto?4:3;
+  else if(temFotos&&pronto) atual=5;
   document.querySelectorAll('#stepper .st').forEach(li=>{
     const n=+li.dataset.n;
     li.classList.toggle('done',n<atual);
@@ -1079,16 +1048,21 @@ function updateCounts(){
   ['hTot'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=S.files.length});
   const gi=document.getElementById('galInfo');
   if(gi) gi.textContent=S.files.length?`${S.files.length} foto(s) · ${sel} selecionadas`:'Importe fotos para começar';
-  const cc=document.getElementById('clearCount');if(cc)cc.textContent=S.files.length;
   const be=document.getElementById('btnExportTop');
-  if(be){be.disabled=!sel;be.querySelector('span').textContent=sel?`Exportar ${sel} foto${sel>1?'s':''}`:'Exportar'}
+  if(be){be.disabled=!sel;be.querySelector('span').textContent=sel?`Gravar metadados e exportar (${sel})`:'Gravar metadados e exportar'}
+  const br=document.getElementById('btnGravarRight');
+  if(br){br.disabled=!sel;br.querySelector('span').textContent=sel?`Gravar metadados em ${sel} foto${sel>1?'s':''}`:'Importe e selecione fotos'}
   updateStepper();
 }
 function updateExportCount(){
   const n=S.files.filter(f=>f.checked).length;
   const el=document.getElementById('exportSelCount');if(el)el.textContent=n;
   const warn=document.getElementById('selWarn');if(warn)warn.style.display=n===0?'block':'none';
-  const btn=document.getElementById('btnProcess');if(btn)btn.disabled=n===0;
+  const btn=document.getElementById('btnProcess');
+  if(btn){btn.disabled=n===0;btn.textContent=n?`⚡ Gravar metadados em ${n} foto${n>1?'s':''}`:'⚡ Gravar metadados nas fotos selecionadas'}
+  const tot=document.getElementById('exportTotal');if(tot)tot.textContent=S.files.length;
+  const pronto=(S.processedFiles||[]).length>0;
+  ['btnDlJpg','btnDlZip'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=!pronto});
 }
 
 function getMeta(){
@@ -1351,6 +1325,7 @@ async function processarFotos(){
 
   const ok=results.filter(r=>r.ok).length;
   S.processedFiles=results.filter(r=>r.ok).map(r=>r.out);
+  updateExportCount();updateStepper();
   const failed=results.filter(r=>!r.ok);
   const html=failed.map(r=>`
     <div class="res-item">
@@ -1376,6 +1351,7 @@ async function processarFotos(){
     const btn=document.getElementById('btnOpenFolder');
     if(btn){btn.style.display='inline-flex';btn.onclick=()=>openFolder(S.lastOutDir);}
   }
+  document.getElementById('processResults').scrollIntoView({block:'nearest',behavior:'smooth'});
   if(ok>0) toast(`✓ ${ok} foto(s) processada(s)!`);
   else toast('Erro ao processar','err');
 }
@@ -1388,9 +1364,8 @@ async function clearFotos(){
   if(!S.files.length){toast('Nenhuma foto para limpar','err');return}
   if(!confirm(`Remover as ${S.files.length} foto(s) importadas? Os metadados preenchidos serão mantidos.`)) return;
   await fetch('/clear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:S.sid})});
-  S.files=[];
+  S.files=[];S.processedFiles=[];
   renderGallery();updateCounts();updateExportCount();
-  document.getElementById('clearCount').textContent='0';
   toast('🗑 Fotos removidas. Pode importar novas!');
 }
 
@@ -1595,7 +1570,7 @@ async function delModel(name){
 async function clearAll(){
   if(!confirm('Limpar todos os arquivos temporários?'))return;
   await fetch('/clear',{method:'POST'});
-  S.files=[];tagState.kw=[];tagState.cat=[];socialList=[];curRating=0;
+  S.files=[];S.processedFiles=[];tagState.kw=[];tagState.cat=[];socialList=[];curRating=0;
   renderGallery();updateCounts();updateExportCount();
   renderTags('kw');renderTags('cat');renderStars(0);
   toast('🗑 Sessão limpa');
